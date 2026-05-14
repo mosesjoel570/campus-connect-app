@@ -1,0 +1,24 @@
+{
+  "buildCommand": "npm install",
+  "installCommand": "npm install",
+  "functions": {
+    "api/**/*.js": {
+      "runtime": "nodejs18"
+    }
+  },
+  "env": {
+    "MONGODB_URI": {
+      "description": "MongoDB connection string",
+      "required": true
+    },
+    "FIREBASE_CONFIG": {
+      "description": "Firebase configuration JSON",
+      "required": false
+    },
+    "NODE_ENV": {
+      "description": "Node environment",
+      "value": "production"
+    }
+  },
+  "framework": "express"
+}

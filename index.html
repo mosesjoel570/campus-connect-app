@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Campus Connect - A social platform for university students to share ideas and connect">
+  <meta name="theme-color" content="#007BFF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Campus Connect">
+  
+  <title>Campus Connect - Student Community Platform</title>
+  
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%23007BFF' width='180' height='180'/><text x='50%' y='50%' font-size='80' fill='white' font-weight='bold' text-anchor='middle' dy='.3em'>CC</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  
+  <noscript>This application requires JavaScript to be enabled.</noscript>
+</head>
+
+<body>
+<header role="banner">
+  <div class="header-content">
+    <h1>🎓 Campus Connect</h1>
+    <p class="tagline">Connect • Share • Grow</p>
+    <div class="search-container">
+      <input type="text" id="searchBox" placeholder="🔍 Search posts..." class="search-input">
+      <button onclick="clearSearch()" class="search-clear" id="clearBtn" style="display:none;">✕</button>
+    </div>
+  </div>
+</header>
+
+<main id="home" role="main">
+  <div class="category-filters">
+    <button class="filter-btn active" onclick="filterByCategory('all')">📌 All</button>
+    <button class="filter-btn" onclick="filterByCategory('classes')">📚 Classes</button>
+    <button class="filter-btn" onclick="filterByCategory('events')">🎉 Events</button>
+    <button class="filter-btn" onclick="filterByCategory('study')">👥 Study Groups</button>
+    <button class="filter-btn" onclick="filterByCategory('general')">💬 General</button>
+  </div>
+  <div id="posts"></div>
+</main>
+
+<main id="add" class="hidden" role="main">
+  <div class="form-container">
+    <h2>Create a New Post</h2>
+    <form id="postForm" onsubmit="addPost(event)">
+      <div class="form-group">
+        <label for="title">Title *</label>
+        <input type="text" id="title" placeholder="Enter post title" maxlength="100" required>
+        <span class="char-count"><span id="titleCount">0</span>/100</span>
+      </div>
+      <div class="form-group">
+        <label for="category">Category *</label>
+        <select id="category" required>
+          <option value="">-- Select a category --</option>
+          <option value="classes">📚 Classes</option>
+          <option value="events">🎉 Events</option>
+          <option value="study">👥 Study Groups</option>
+          <option value="general">💬 General</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea id="description" placeholder="Share your thoughts..." maxlength="500" rows="6" required></textarea>
+        <span class="char-count"><span id="descCount">0</span>/500</span>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">📤 Post</button>
+        <button type="button" class="btn-secondary" onclick="showPage('home')">Cancel</button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<nav role="navigation" aria-label="Main navigation">
+  <button onclick="showPage('home')" aria-label="Home" title="Home">🏠 Home</button>
+  <button onclick="showPage('add')" aria-label="Create post" title="Create a new post">➕ New</button>
+</nav>
+
+<script src="script.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+</body>
+</html>

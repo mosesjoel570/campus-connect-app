@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <!-- Background -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#007BFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0056b3;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" fill="url(#bgGradient)" rx="45"/>
+  
+  <!-- Main text: CC -->
+  <text x="96" y="110" font-size="110" font-weight="700" fill="white" text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="2">CC</text>
+  
+  <!-- Decorative elements -->
+  <circle cx="30" cy="30" r="8" fill="white" opacity="0.3"/>
+  <circle cx="162" cy="162" r="8" fill="white" opacity="0.3"/>
+  <circle cx="30" cy="162" r="5" fill="white" opacity="0.2"/>
+  <circle cx="162" cy="30" r="5" fill="white" opacity="0.2"/>
+</svg>

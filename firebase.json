@@ -1,0 +1,9 @@
+{
+  "name": "campus-connect-app",
+  "description": "Campus Connect - Student Community Platform",
+  "version": "2.0.0",
+  "private": true,
+  "build": {
+    "environment": "production"
+  }
+}
